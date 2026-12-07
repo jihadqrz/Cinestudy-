@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CineStudy</title>
+<link rel="icon" type="image/jpeg" sizes="192x192" href="cinestudy.jpg">
+<link rel="apple-touch-icon" sizes="180x180" href="cinestudy.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,6 +156,14 @@ const ICONS = {
 function Icon({ n, s }) {
   const size = s || 18;
   return html`<svg viewBox="0 0 24 24" width=${size} height=${size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">${ICONS[n].map((d, k) => html`<path key=${k} d=${d} />`)}</svg>`;
+}
+function BrandBadge() {
+  const [broken, setBroken] = useState(false);
+  return html`<span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-acc-soft text-acc">
+    ${broken
+      ? html`<${Icon} n="film" s=${22} />`
+      : html`<img src="cinestudy.jpg" alt="CineStudy" onError=${() => setBroken(true)} className="h-full w-full object-cover" />`}
+  </span>`;
 }
 function ConfirmTrash({ ask, label, onConfirm }) {
   const [on, setOn] = useState(false);
@@ -659,7 +669,7 @@ function App() {
     <header className="hdr pt-4">
       <div className="flex items-center justify-between gap-3 pb-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-acc-soft text-acc"><${Icon} n="film" s=${22} /></span>
+          <${BrandBadge} />
           <div className="min-w-0">
             <h1 className="font-display text-xl font-bold leading-tight tracking-tight">Cine<span className="text-acc">Study</span></h1>
             <p className="truncate font-mono text-[10px] uppercase tracking-[.18em] text-muted">Rotina de Diretores</p>
